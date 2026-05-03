@@ -1,0 +1,98 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+interface TicketLevel
+
+class Ticket {
+    - level: TicketLevel
+    - name: String
+    - description: String
+    - status: String
+    + Ticket(level: TicketLevel)
+    + setLevel(level: TicketLevel): void
+    + getLevel(): TicketLevel
+    + setName(name: String): void
+    + getName(): String
+    + setDescription(description: String): void
+    + getDescription(): String
+    + setStatus(status: String): Boolean
+    + getStatus(): String
+}
+
+class TicketN1 {
+    - {static} instance: TicketN1
+    - TicketN1()
+    + {static} getInstance(): TicketN1
+}
+
+class TicketN2 {
+    - {static} instance: TicketN2
+    - TicketN2()
+    + {static} getInstance(): TicketN2
+}
+
+class TicketN3 {
+    - {static} instance: TicketN3
+    - TicketN3()
+    + {static} getInstance(): TicketN3
+}
+
+class TicketN4 {
+    - {static} instance: TicketN4
+    - TicketN4()
+    + {static} getInstance(): TicketN4
+}
+
+abstract class Worker {
+    - ticketLevels: ArrayList<TicketLevel>
+    - superior: Worker
+    + Worker(superior: Worker)
+    + setTicketLevels(levels: ArrayList<TicketLevel>): void
+    + getTicketLevels(): ArrayList<TicketLevel>
+    + setSuperior(superior: Worker): void
+    + getSuperior(): Worker
+    + {abstract} getJobPosition(): String
+    + attendTicket(ticket: Ticket): String
+}
+
+class CallCenterWorker {
+    + CallCenterWorker(superior: Worker)
+    + getJobPosition(): String
+}
+
+class TechSupportWorker {
+    + TechSupportWorker(superior: Worker)
+    + getJobPosition(): String
+}
+
+class LeadSupportWorker {
+    + LeadSupportWorker(superior: Worker)
+    + getJobPosition(): String
+}
+
+Worker <|-- CallCenterWorker
+Worker <|-- TechSupportWorker
+Worker <|-- LeadSupportWorker
+
+TicketLevel <|.. TicketN1
+TicketLevel <|.. TicketN2
+TicketLevel <|.. TicketN3
+TicketLevel <|.. TicketN4
+
+Worker --> "0..1" Worker
+Worker --> "0..*" TicketLevel
+Worker ..> Ticket : processes
+
+Ticket --> "1" TicketLevel
+
+CallCenterWorker ..> TicketN1
+TechSupportWorker ..> TicketN2
+LeadSupportWorker ..> TicketN3
+LeadSupportWorker ..> TicketN4
+
+TicketN1 --> "1" TicketN1
+TicketN2 --> "1" TicketN2
+TicketN3 --> "1" TicketN3
+TicketN4 --> "1" TicketN4
+
+@enduml
